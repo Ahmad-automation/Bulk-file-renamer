@@ -1,0 +1,9 @@
+import os
+
+prefix = "auto_"
+
+for i, f in enumerate(os.listdir(), 1):
+    if os.path.isfile(f):
+        ext = f.split(".")[-1]
+        os.rename(f, f"{prefix}{i}.{ext}")
+        print("Renamed:", f)
